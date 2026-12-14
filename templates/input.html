@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Website Quality Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            /* Enhanced Color Palette - Neon Cyber Theme (Dashboard Style) */
+            --bg-primary: linear-gradient(135deg, #ffffff 0%, #f1f2f7 50%, #f3f5f8 100%);
+            --bg-secondary: linear-gradient(145deg, #15152b 0%, #24244e 100%);
+            --card-bg: linear-gradient(145deg, #1e1e3a 0%, #2a2a52 100%);
+            --card-hover: linear-gradient(145deg, #2d2d5a 0%, #3d3d70 100%);
+            --glass-bg: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.15);
+            
+            /* Neon Colors */
+            --neon-blue: #00d4ff;
+            --neon-cyan: #00ffea;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #ec4899;
+            --neon-green: #10b981;
+            --neon-orange: #f59e0b;
+            --neon-yellow: #facc15;
+            
+            /* Text Colors */
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #cbd5e1;
+            --text-accent: #94a3b8;
+            
+            /* Borders & Shadows */
+            --border-light: rgba(255,255,255,0.08);
+            --shadow-neon: 0 0 30px rgba(0,212,255,0.3);
+            --shadow-glow: 0 0 40px rgba(139,92,246,0.2);
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background Particles (Dashboard Style) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0,212,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139,92,246,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16,185,129,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* ===== TOP BAR (Dashboard Style) ===== */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12,14,26,0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .top-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .logout-btn:hover::before {
+            left: 100%;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-cyan));
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-neon);
+            text-decoration: none;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 60px 20px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* ===== ANALYZER CARD (Dashboard Style) ===== */
+        .analyzer-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+
+        .analyzer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .analyzer-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-glow), 0 40px 80px rgba(0,0,0,0.3);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        .analyzer-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Title */
+        .analyzer-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analyzer-title h2 {
+            font-size: clamp(28px, 5vw, 36px);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .analyzer-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+            border-radius: 2px;
+        }
+
+        /* Form Styles */
+        .analyzer-form {
+            position: relative;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 20px 24px 20px 60px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 16px;
+            color: var(--text-primary);
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 4px rgba(0,212,255,0.1);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-cyan);
+            font-size: 20px;
+            z-index: 2;
+        }
+
+        /* Button (Dashboard Style) */
+        .analyze-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+        }
+
+        .analyze-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .analyze-btn:hover::before {
+            left: 100%;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,212,255,0.4);
+        }
+
+        .analyze-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Error Message */
+        .error {
+            background: rgba(248,113,113,0.15);
+            border: 1px solid rgba(248,113,113,0.3);
+            color: #fee2e2;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            animation: shake 0.5s ease-in-out;
+            font-weight: 500;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .main-container {
+                padding: 40px 15px;
+            }
+            
+            .analyzer-card {
+                padding: 40px 30px;
+                border-radius: 20px;
+            }
+            
+            .top-bar .container {
+                padding: 0 15px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .user-info {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .analyzer-card {
+                padding: 30px 24px;
+            }
+            
+            .input-field {
+                padding: 18px 20px 18px 55px;
+                font-size: 16px;
+            }
+            
+            .input-icon {
+                left: 20px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar (Dashboard Style) -->
+    <div class="top-bar">
+        <div class="container">
+            <span class="user-info">
+                <i class="fa fa-user me-2"></i>{{ request.user.username }}
+            </span>
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <i class="fa fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="analyzer-card">
+            <div class="analyzer-title">
+                <h2>🔍 Smart Website Quality Analyzer</h2>
+            </div>
+            
+            <form method="POST" class="analyzer-form">
+                {% csrf_token %}
+                <div class="input-group">
+                    <i class="fa fa-globe input-icon"></i>
+                    <input type="url" name="url" class="input-field" placeholder="https://example.com" required>
+                </div>
+                <button type="submit" class="analyze-btn">
+                    <i class="fa fa-rocket me-2"></i>Analyze Website
+                </button>
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    <i class="fa fa-exclamation-triangle me-2"></i>{{ error }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

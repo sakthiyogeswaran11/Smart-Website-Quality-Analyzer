@@ -1,0 +1,31 @@
+pip install -r requirements.txt
+python -m playwright install chromium
+python manage.py migrate
+python manage.py runserver
+
+## Configuration
+
+For local development, Django uses a development-only key automatically. For a
+deployed environment, set `DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY` to a private
+random value, and `DJANGO_ALLOWED_HOSTS` to the hostnames serving the app. Never
+commit real keys or credentials.
+
+## Optional Groq AI recommendations
+
+The analyzer keeps its existing pages and report layout. When a Groq API key is
+configured, the recommendations section also includes up to three AI-generated,
+metric-based insights. Without a key, or if the API is unavailable, the existing
+rule-based recommendations continue to work.
+
+Set the key in the same PowerShell session used to run Django:
+
+```powershell
+$env:GROQ_API_KEY = "your-groq-api-key"
+# Optional; defaults to openai/gpt-oss-20b
+$env:GROQ_MODEL = "openai/gpt-oss-20b"
+python manage.py runserver
+```
+
+Only aggregate scores and measurements are sent to Groq. The analyzer does not
+send crawled page HTML or URLs. Keep the API key in an environment variable and
+do not commit it to the project.

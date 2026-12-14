@@ -1,0 +1,30 @@
+Django>=4.2,<5.0
+
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+lxml>=4.9.3
+
+urllib3>=2.0.7
+certifi>=2023.7.22
+
+python-dateutil>=2.8.2
+
+# Optional but recommended
+django-crispy-forms>=2.0
+crispy-bootstrap5>=0.7
+
+# Security / SSL checks
+cryptography>=41.0.3
+pyOpenSSL>=23.2.0
+
+# Text & content analysis
+textstat>=0.7.3
+readability-lxml>=0.8.1
+
+# Link checking
+validators
+beautifulsoup4
+httplib2
+requests
+django
+scikit-learn
