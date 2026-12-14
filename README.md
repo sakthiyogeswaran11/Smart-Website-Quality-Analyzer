@@ -1,7 +1,15 @@
+# Smart Website Quality Analyzer
+
+College project using Groq AI to analyze website quality.
+
+## Run locally
+
+```powershell
 pip install -r requirements.txt
 python -m playwright install chromium
 python manage.py migrate
 python manage.py runserver
+```
 
 ## Configuration
 
