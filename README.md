@@ -37,3 +37,20 @@ python manage.py runserver
 Only aggregate scores and measurements are sent to Groq. The analyzer does not
 send crawled page HTML or URLs. Keep the API key in an environment variable and
 do not commit it to the project.
+
+## Free online hosting
+
+The repository includes a Render Blueprint (`render.yaml`) for the free web
+service tier. For persistent accounts and analysis history, create a free Neon
+Postgres project and copy its pooled connection string. Then create a Blueprint
+instance from this GitHub repository in Render and paste that connection string
+when Render asks for `DATABASE_URL`. Keep the connection string private.
+`GROQ_API_KEY` can be added later in the Render service environment; AI
+recommendations use the built-in rules until it is configured.
+
+Render's free web service sleeps after 15 minutes without traffic and can take
+about a minute to wake. Its filesystem is temporary, so this deployment stores
+database records in Neon rather than local SQLite. Neon Free has usage limits,
+including 1 GB storage and 100 compute hours per project per month. These tiers
+are suited to demos and student projects, not guaranteed always-on production
+hosting.
